@@ -1,0 +1,20 @@
+name: Temp unzip
+
+on:
+  workflow_dispatch:
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project ZIP
+        run: unzip -o mi-colonia-digital-proyecto__2-f55847df.zip
+
+
+
+
+
+
+
+
