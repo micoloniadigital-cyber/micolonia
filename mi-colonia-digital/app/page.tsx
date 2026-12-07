@@ -11,6 +11,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import BusinessCard from "../components/BusinessCard";
 import CategoryIcon from "../components/CategoryIcon";
+import InstalarApp from "../components/InstalarApp";
 import ProductCard from "../components/ProductCard";
 import { FacebookIcon, InstagramIcon } from "../components/SocialIcons";
 import { FOTOS, LOGO_URL } from "../lib/fotos";
@@ -128,6 +129,9 @@ export default async function HomePage() {
               <span aria-hidden>👥</span> Ya somos{" "}
               {visitas.toLocaleString("es-MX")} vecinos conectados
             </p>
+            <div className="mt-5">
+              <InstalarApp />
+            </div>
           </div>
           <img
             src={FOTOS.barrio}
