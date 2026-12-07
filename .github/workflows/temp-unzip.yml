@@ -3,6 +3,9 @@ name: Temp unzip
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   unzip:
     runs-on: ubuntu-latest
@@ -10,11 +13,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip project ZIP
         run: unzip -o mi-colonia-digital-proyecto__2-f55847df.zip
-
-
-
-
-
-
-
-
+      - name: Commit extracted files
+        run: |
+          git config user.name "micoloniadigital-cyber"
+          git config user.email "micoloniadigital@gmail.com"
+          git add mi-colonia-digital/
+          git diff --cached --quiet || git commit -m "Descomprime nueva versión del proyecto (botón instalar + service worker)"
+          git push
